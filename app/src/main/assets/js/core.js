@@ -8,15 +8,15 @@ const Store={
 };
 const fresh=()=>({v:2,lv:1,xp:0,gold:40,gems:20,pts:0,cls:'none',tree:{},
   own:['dagger'],wl:{dagger:1},eq:['dagger'],w:0,up:{},potions:2,mats:{},
-  stats:{kills:0,combos:0,slides:0,chests:0,deaths:0,sage:0},mini:{},boss:{},relics:[],runes:[],chests:[],ach:{},
-  q:0,tower:0,zone:'town',cp:120,side:0,daily:null,gift:''});
+  stats:{kills:0,elites:0,pots:0,combos:0,slides:0,chests:0,deaths:0,sage:0},mini:{},boss:{},relics:[],runes:[],chests:[],ach:{},
+  q:0,tower:0,arena:0,pets:{},pet:null,charms:[],charmEq:[],zone:'town',cp:120,side:0,daily:null,gift:''});
 
 let META=Store.get('noor.meta')||{list:[],cur:null,tokens:[],golden:0,opt:{vol:1,music:1,shake:1,vib:1,size:1,easy:0}};
 let S=fresh();
 const saveMeta=()=>Store.set('noor.meta',META);
 const profile=()=>META.list.find(p=>p.id===META.cur);
 function save(){if(META.cur){Store.set('noor.save.'+META.cur,S);const p=profile();if(p){p.lv=S.lv;p.gems=S.gems}saveMeta()}}
-function hydrate(d){const b=fresh(),s={...b,...d};for(const k of['stats','mini','boss','wl','up','mats','tree','ach'])s[k]={...b[k],...(d&&d[k])};return s}
+function hydrate(d){const b=fresh(),s={...b,...d};for(const k of['stats','mini','boss','wl','up','mats','tree','ach','pets'])s[k]={...b[k],...(d&&d[k])};return s}
 function newProfile(name){
   const id='p'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
   META.list.push({id,name:(name||'').trim().slice(0,16)||'لاعب '+(META.list.length+1),lv:1,gems:20,google:null});
@@ -43,7 +43,7 @@ function tone(f,d=.1,type='square',v=.05,to,delay=0){
   o.connect(a).connect(AC.destination);o.start(s);o.stop(s+d);
 }
 const jingle=n=>n.forEach((f,i)=>tone(f,.18,'triangle',.09,0,i*.09));
-const SONG={town:[262,[0,4,7,9,7,4,5,2]],forest:[220,[0,3,7,10,12,10,7,3]],cave:[147,[0,1,7,0,6,7,1,0]],castle:[165,[0,3,7,8,7,3,2,-1]],tower:[196,[0,5,7,12,10,7,5,3]],temple:[175,[0,2,7,9,14,9,7,2]]};
+const SONG={town:[262,[0,4,7,9,7,4,5,2]],forest:[220,[0,3,7,10,12,10,7,3]],cave:[147,[0,1,7,0,6,7,1,0]],castle:[165,[0,3,7,8,7,3,2,-1]],tower:[196,[0,5,7,12,10,7,5,3]],temple:[175,[0,2,7,9,14,9,7,2]],desert:[208,[0,1,4,5,7,8,4,1]],ice:[247,[0,7,3,10,12,10,3,7]],arena:[165,[0,0,7,0,8,7,5,3]]};
 function music(){
   clearTimeout(musicTimer);let boss=false;
   if(META.opt.music&&!document.hidden){

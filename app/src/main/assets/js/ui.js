@@ -47,7 +47,7 @@ function loadout(){
     return[`${on?'✓ ':''}${w.n} ★${S.wl[w.id]||1} • ضرر ${wdmg(w)}`,()=>{if(on)S.eq=S.eq.filter(i=>i!==w.id);else if(S.eq.length<3)S.eq.push(w.id);S.w=0;fixLoadout();save();loadout()},!canUse(w),on?'sel':'']}),back]);
 }
 function shop(){
-  const v=Object.entries({'ناب':6,'بلورة':12,'ختم':22}).reduce((a,[n,p])=>a+(S.mats[n]||0)*p,0);
+  const v=Object.entries({'ناب':6,'بلورة':12,'ختم':22,'جعران':34,'ماسة':48}).reduce((a,[n,p])=>a+(S.mats[n]||0)*p,0);
   const lines=Object.entries(S.mats).filter(m=>m[1]).map(m=>`${m[0]}: ${m[1]}`).join('، ')||'لا غنائم';
   panel('التاجرة ليلى',`${wallet()}\nغنائمك: ${lines}\nجرعاتك: ${S.potions}`,[
     [`بع كل الغنائم (+${v} ذهب)`,()=>{S.gold+=v;S.mats={};save();shop()},!v],
@@ -71,7 +71,7 @@ function skills(){
 function inn(){h.hp=maxHp();save();panel('النزل','استرحت وحُفظ تقدمك.',[['الحسابات',showAccounts],back])}
 function shrine(){
   panel('معبد الجواهر',`${wallet()}\nطوّر قدراتك الدائمة.`,[...UP.map(u=>{const l=S.up[u.id]||0,cost=15+l*15;
-    return[l>=u.max?`${u.n} (${l}/${u.max}) مكتمل`:`${u.n} (${l}/${u.max}): ${u.desc} • ${cost} 💎`,()=>{S.gems-=cost;S.up[u.id]=l+1;h.hp=maxHp();jingle([660,880,1100]);save();shrine()},l>=u.max||S.gems<cost]}),['متجر الحزم',store],back]);
+    return[l>=u.max?`${u.n} (${l}/${u.max}) مكتمل`:`${u.n} (${l}/${u.max}): ${u.desc} • ${cost} 💎`,()=>{S.gems-=cost;S.up[u.id]=l+1;h.hp=maxHp();jingle([660,880,1100]);save();shrine()},l>=u.max||S.gems<cost]}),['التمائم',charms],['متجر الحزم',store],back]);
 }
 function quests(){
   daily();
@@ -86,6 +86,8 @@ function gate(){
   const go=(z,intro)=>()=>{closePanel();load(z);if(intro&&ZONES[z].intro)talk([['الراوي',ZONES[z].intro]])};
   const items=[['غابة الهمس',go('forest',1),false],['كهوف الصدى',go('cave',1),!S.boss.forest],['قلعة الرماد',go('castle',1),!S.boss.cave],
     [`برج الشظايا (الطابق ${S.tower+1})`,go('tower'),!S.boss.castle]];
+  items.splice(3,0,['صحراء السراب',go('desert',1),!S.boss.castle],['قمم الجليد',go('ice',1),!S.boss.desert]);
+  items.push(['ساحة التحدي (موجات وبركات)',go('arena'),!S.boss.forest]);
   if(S.runes.length===3)items.push(['✦ معبد الأصداء',go('temple',1),false,'sel']);
   panel('بوابة السفر','المنطقة التالية تُفتح بهزيمة زعيم التي قبلها.',[...items,back]);
 }
@@ -119,7 +121,7 @@ function createAccount(){
   for(const[l,f]of[['ابدأ',()=>{save();newProfile(i.value);enter(true);Native&&Native.restorePurchases()}],['رجوع',showMenu]]){const b=document.createElement('button');b.textContent=l;b.onclick=f;list.append(b)}
 }
 function enter(isNew){
-  fixLoadout();const z=S.zone==='tower'||S.zone==='temple'?'town':S.zone;load(z,z==='town'?0:S.cp);
+  fixLoadout();const z=['tower','temple','arena'].includes(S.zone)?'town':S.zone;load(z,z==='town'?0:S.cp);
   P.hidden=true;paused=false;HUD.hidden=PAD.hidden=false;gift();
   if(isNew)talk([['الراوي','في مملكة أرن، كان نور البلورة يحفظ التوازن. لكن ليلة واحدة كانت كافية؛ انكسرت البلورة وتبعثرت شظاياها.'],['الراوي','وصلتَ إلى المدينة بلا اسم ولا راية. تحدث إلى الحكيمة سلمى.'],['كيف تلعب','المقبض (يسار): تحرّك، وادفعه للأعلى للتفاعل.\nهجوم: ثلاث ضربات متتالية، الثالثة أقوى.\nقفز: ومن المستوى 3 قفزة مزدوجة.\nانزلاق: تفادٍ ومرور تحت الصخر.\nتبديل: غيّر سلاحك.']]);
 }
@@ -138,7 +140,7 @@ function showMenu(){
 }
 function pauseMenu(){
   if(!L||!P.hidden)return;
-  panel('استراحة',wallet(),[['متابعة',closePanel,false,'sel'],['سجل المهام',quests],['أسلحتي',loadout],['المهارات',skills],['متجر الحزم',store],['الإعدادات',()=>settings(()=>{closePanel();pauseMenu()})],
+  panel('استراحة',wallet(),[['متابعة',closePanel,false,'sel'],['سجل المهام',quests],['أسلحتي',loadout],['المهارات',skills],['التمائم',charms],['الإنجازات ولوحة الأبطال',feats],['متجر الحزم',store],['الإعدادات',()=>settings(()=>{closePanel();pauseMenu()})],
     ['العودة إلى المدينة',()=>{closePanel();load('town')},S.zone==='town'],['القائمة الرئيسية',()=>{save();showMenu()}]]);
 }
 function settings(ret){
