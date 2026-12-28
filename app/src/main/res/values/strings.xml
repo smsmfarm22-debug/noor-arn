@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نور أرن</string>
+    <!-- Paste the OAuth "Web application" client ID here to enable Google account linking. -->
+    <string name="google_web_client_id" translatable="false"></string>
+    <color name="ic_bg">#FF171A36</color>
+</resources>

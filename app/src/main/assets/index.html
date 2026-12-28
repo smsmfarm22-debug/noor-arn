@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>نور أرن</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="bars"><div id="info"></div><div class="bar"><i id="hp"></i></div><div class="bar thin"><i id="xp"></i></div><div class="bar thin"><i id="en"></i></div></div>
+  <div id="top"><span id="gold"></span><span id="gem"></span><button id="bPotion" aria-label="جرعة"></button><button id="bPause" aria-label="إيقاف">❚❚</button></div>
+  <div id="quest"></div>
+  <button id="prompt" hidden></button>
+</div>
+<div id="pad" hidden>
+  <div id="joyzone"><div id="joy"><div id="knob"></div></div></div>
+  <div id="acts">
+    <button id="bAtk">⚔<small>هجوم</small></button>
+    <button id="bJump">⤒<small>قفز</small></button>
+    <button id="bSlide">»<small>انزلاق</small></button>
+    <button id="bSwap">⇄<small id="wname">تبديل</small></button>
+  </div>
+</div>
+<div id="panel" hidden><div id="pbox"></div></div>
+<div id="toast" role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
