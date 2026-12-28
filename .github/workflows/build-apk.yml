@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -19,3 +21,9 @@ jobs:
         with:
           name: noor-arn-apk
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publish APK for direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk noor-arn.apk
+          gh release create "build-${{ github.run_number }}" noor-arn.apk --title "Noor Arn - build ${{ github.run_number }}" --notes "Test build" --latest
